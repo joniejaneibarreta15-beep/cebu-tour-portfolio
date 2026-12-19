@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DVO → CEB | Jonie Jane Ibarreta - Cebu Educational Tour 2026</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["Space Grotesk", "sans-serif"],
+            sans: ["Inter", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"],
+          },
+          colors: {
+            skydeep: "#0f172a",
+            ocean: "#0369a1",
+            sunset: "#f59e0b",
+            emeraldtech: "#10b981",
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <header class="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 no-print">
+    <nav class="max-w-7xl mx-auto bg-slate-900/90 backdrop-blur-md text-white border border-slate-700/80 rounded-2xl shadow-xl overflow-hidden">
+      <div class="px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-lg overflow-hidden group-hover:scale-105 transition shrink-0">
+            <img
+              src="images/hcdc_logo.png"
+              alt="HCDC Logo"
+              class="w-full h-full object-contain"
+              onerror="this.src='https://placehold.co/80x80/0f172a/f59e0b?text=HCDC';"
+            />
+          </div>
+          <div class="leading-tight">
+            <div class="font-mono text-xs tracking-widest text-amber-400 font-semibold flex items-center gap-1.5">
+              <span>DVO</span>
+              <i class="fa-solid fa-arrow-right-long text-[10px]"></i>
+              <span>CEB</span>
+              <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px]">BUS C</span>
+            </div>
+            <div class="font-display font-bold text-sm sm:text-base tracking-tight text-white">
+              Cebu Tech Odyssey
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Pills -->
+        <div class="hidden lg:flex items-center gap-1 bg-slate-800/80 p-1 rounded-xl border border-slate-700">
+          <a href="#home" class="px-3.5 py-1.5 rounded-lg text-xs font-medium hover:bg-sky-600/30 hover:text-amber-300 transition">Home</a>
+          <a href="#itinerary" class="px-3.5 py-1.5 rounded-lg text-xs font-medium hover:bg-sky-600/30 hover:text-amber-300 transition">Itinerary</a>
+          <a href="#companies" class="px-3.5 py-1.5 rounded-lg text-xs font-medium hover:bg-sky-600/30 hover:text-amber-300 transition">Companies</a>
+          <a href="#outcomes" class="px-3.5 py-1.5 rounded-lg text-xs font-medium hover:bg-sky-600/30 hover:text-amber-300 transition">Outcomes</a>
+          <a href="#reflection" class="px-3.5 py-1.5 rounded-lg text-xs font-medium hover:bg-sky-600/30 hover:text-amber-300 transition">Reflection</a>
+          <a href="#certificate" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-slate-900 hover:bg-amber-400 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-certificate text-[11px]"></i>
+            Certificate
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 transition">
+          <i class="fa-solid fa-bars text-base"></i>
+        </button>
+      </div>
+
+      <!-- Scroll Route Progress Bar -->
+      <div class="w-full h-1 bg-slate-800">
+        <div id="route-progress" class="h-full bg-gradient-to-r from-sky-400 via-emerald-400 to-amber-400 w-0 transition-all duration-150"></div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden px-4 pb-4 pt-2 border-t border-slate-700/80 grid grid-cols-2 gap-2 text-center">
+        <a href="#home" class="mobile-link py-2 rounded-lg bg-slate-800 text-xs font-medium hover:bg-sky-700">Home</a>
+        <a href="#itinerary" class="mobile-link py-2 rounded-lg bg-slate-800 text-xs font-medium hover:bg-sky-700">Itinerary</a>
+        <a href="#companies" class="mobile-link py-2 rounded-lg bg-slate-800 text-xs font-medium hover:bg-sky-700">Companies</a>
+        <a href="#outcomes" class="mobile-link py-2 rounded-lg bg-slate-800 text-xs font-medium hover:bg-sky-700">Outcomes</a>
+        <a href="#reflection" class="mobile-link py-2 rounded-lg bg-slate-800 text-xs font-medium hover:bg-sky-700">Reflection</a>
+        <a href="#certificate" class="mobile-link py-2 rounded-lg bg-amber-500 text-slate-900 text-xs font-semibold">Certificate</a>
+      </div>
+    </nav>
+  </header>
+
+  <section id="home" class="relative min-h-screen flex items-center pt-28 pb-16 bg-gradient-to-br from-slate-950 via-slate-900 to-sky-900 text-white overflow-hidden tech-grid">
+
+    <div class="absolute top-20 -left-24 w-96 h-96 bg-sky-500/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-10 -right-24 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <svg class="absolute bottom-0 left-0 w-full h-28 sm:h-40 text-slate-950/60 pointer-events-none" viewBox="0 0 1440 160" preserveAspectRatio="none" fill="currentColor">
+      <path d="M0,160 L0,120 L55,120 L55,95 L90,95 L90,120 L130,120 L130,75 L165,65 L195,75 L195,120 L250,120 L250,88 L285,88 L285,120 L340,120 L340,55 L385,55 L385,120 L420,120 L420,98 L470,98 L470,120 L520,120 L520,70 L560,70 L560,120 L630,120 L630,45 L675,35 L715,45 L715,120 L780,120 L780,92 L825,92 L825,120 L890,120 L890,62 L940,62 L940,120 L995,120 L995,82 L1050,82 L1050,120 L1110,120 L1110,50 L1155,50 L1155,120 L1215,120 L1215,86 L1275,86 L1275,120 L1340,120 L1340,68 L1390,68 L1390,120 L1440,120 L1440,160 Z"/>
+    </svg>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/80 border border-sky-400/30 text-sky-300 font-mono text-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>HCDC CET DEPARTMENT · 3D2N EDUCATIONAL TOUR</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
+          Sky-to-Road <br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-white to-amber-400">
+            Cebu Tech Odyssey
+          </span>
+        </h1>
+
+        <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+          Documenting three unforgettable days of industry immersion, software innovation, cloud &amp; IT infrastructure, and Cebuano heritage — from
+          <span class="text-amber-300 font-semibold">Davao International Airport</span> to
+          <span class="text-sky-300 font-semibold">Cebu City</span> aboard
+          <span class="text-emerald-300 font-mono font-semibold">BUS C</span>.
+        </p>
+
+        <div class="bg-slate-900/70 backdrop-blur border border-slate-700/80 rounded-2xl p-4 sm:p-5 max-w-xl">
+          <div class="flex items-center justify-between font-mono text-xs text-slate-400 mb-2">
+            <span>PHILIPPINE AIRLINES</span>
+            <span class="text-emerald-400">NOV 25–27, 2026</span>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <div class="text-left">
+              <div class="font-display text-2xl sm:text-3xl font-bold text-white">DVO</div>
+              <div class="text-[11px] font-mono text-slate-400">Davao City</div>
+            </div>
+            <div class="relative flex-1 h-12 overflow-hidden">
+              <svg class="w-full h-full" viewBox="0 0 360 50" fill="none">
+                <path d="M 10 38 Q 180 -6 350 38" stroke="#38bdf8" stroke-width="2" class="flight-dash" />
+                <circle cx="10" cy="38" r="4" fill="#f59e0b" />
+                <circle cx="350" cy="38" r="4" fill="#10b981" />
+
+                <g class="plane-fly">
+                  <path d="M-8,-2 L2,-2 L8,-10 L11,-10 L7,-2 L13,-2 L16,-5 L18,-5 L16,0 L18,5 L16,5 L13,2 L7,2 L11,10 L8,10 L2,2 L-8,2 Z" fill="#f59e0b" />
+                </g>
+              </svg>
+            </div>
+            <div class="text-right">
+              <div class="font-display text-2xl sm:text-3xl font-bold text-amber-400">CEB</div>
+              <div class="text-[11px] font-mono text-slate-400">Mactan-Cebu</div>
+            </div>
+          </div>
+          <div class="mt-3 pt-3 border-t border-slate-700/70 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-300">
+            <span><i class="fa-solid fa-hotel text-sky-400 mr-1.5"></i>Bai Hotel Cebu</span>
+            <span><i class="fa-solid fa-bus text-amber-400 mr-1.5"></i>Bus C (45 IT + 2 Faculty)</span>
+            <span><i class="fa-solid fa-id-badge text-emerald-400 mr-1.5"></i>TG: Gerald M. Colipano</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#itinerary" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm shadow-lg shadow-amber-500/25 transition flex items-center gap-2">
+            <i class="fa-solid fa-route"></i> Explore 3-Day Route
+          </a>
+          <a href="#companies" class="px-6 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-white font-semibold text-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-building-laptop"></i> View Company Visits
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Student Boarding-Pass Profile Card -->
+      <div class="lg:col-span-5">
+        <div class="relative bg-white text-slate-900 rounded-3xl shadow-2xl border border-slate-200 overflow-hidden float-slow max-w-md mx-auto">
+
+          <div class="bg-gradient-to-r from-slate-900 to-sky-800 px-6 py-4 text-white flex items-center justify-between">
+            <div>
+              <p class="font-mono text-[10px] tracking-widest text-amber-300 uppercase">Passenger Boarding Pass</p>
+              <h2 class="font-display font-bold text-lg">BSIT Educational Tour</h2>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 font-mono text-xs text-emerald-300 font-semibold">
+              VERIFIED
+            </span>
+          </div>
+
+          <!-- Profile Photo Carousel -->
+          <div class="p-6">
+            <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border-2 border-dashed border-sky-400 bg-slate-100 group">
+              <img
+                id="profile-img"
+                src="images/your_pic.jpg"
+                alt="Jonie Jane Ibarreta"
+                class="w-full h-full object-cover transition duration-300"
+                onerror="this.src='https://placehold.co/600x450/0f172a/f59e0b?text=Insert+Photo%0Ayour_pic.jpg';"
+              />
+
+              <button
+                type="button"
+                onclick="changeProfilePhoto(-1)"
+                aria-label="Previous profile photo"
+                class="carousel-arrow left-2"
+              >
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button
+                type="button"
+                onclick="changeProfilePhoto(1)"
+                aria-label="Next profile photo"
+                class="carousel-arrow right-2"
+              >
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+
+              <span id="profile-counter" class="carousel-counter top-2.5 right-2.5">1 / 3</span>
+
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 photo-placeholder-badge text-white rounded-xl px-3 py-1.5 flex items-center justify-between font-mono text-[11px]">
+                <span id="profile-filename"><i class="fa-solid fa-camera text-amber-400 mr-1.5"></i>your_pic.jpg</span>
+                <span class="text-emerald-300">REPLACE</span>
+              </div>
+            </div>
+
+            <!-- Student Details Grid -->
+            <div class="mt-5 space-y-3">
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Student Name</p>
+                <p class="font-display text-2xl font-bold text-slate-900">Jonie Jane Ibarreta</p>
+              </div>
+              <div class="grid grid-cols-2 gap-3 pt-2 border-t border-dashed border-slate-300">
+                <div>
+                  <p class="font-mono text-[10px] uppercase text-slate-500">Program &amp; Year</p>
+                  <p class="font-semibold text-sm text-sky-800">3rd Year BSIT</p>
+                </div>
+                <div>
+                  <p class="font-mono text-[10px] uppercase text-slate-500">Department</p>
+                  <p class="font-semibold text-sm text-slate-800">CET-HCDC</p>
+                </div>
+                <div>
+                  <p class="font-mono text-[10px] uppercase text-slate-500">Travel Agency</p>
+                  <p class="font-semibold text-xs text-slate-700">World of Adventures</p>
+                </div>
+                <div>
+                  <p class="font-mono text-[10px] uppercase text-slate-500">Tour Dates</p>
+                  <p class="font-semibold text-xs text-amber-600">Nov 25–27, 2026</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border-t border-dashed border-slate-300 px-6 py-3 flex items-center justify-between">
+            <div class="font-mono text-[10px] text-slate-500">HCDC-CET-BUSC-2026</div>
+            <div class="flex gap-0.5 h-6 items-end opacity-75">
+              <span class="w-1 h-6 bg-slate-900"></span>
+              <span class="w-0.5 h-5 bg-slate-900"></span>
+              <span class="w-1.5 h-6 bg-slate-900"></span>
+              <span class="w-0.5 h-4 bg-slate-900"></span>
+              <span class="w-1 h-6 bg-slate-900"></span>
+              <span class="w-2 h-5 bg-slate-900"></span>
+              <span class="w-0.5 h-6 bg-slate-900"></span>
+              <span class="w-1 h-6 bg-slate-900"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="itinerary" class="relative overflow-hidden py-20 bg-slate-50 tech-grid-light">
+
+    <div id="itinerary-bg-dump" class="itinerary-bg-dump" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-800 font-mono text-xs font-semibold">
+          <i class="fa-solid fa-bus text-amber-500"></i>
+          HIGHWAY ROAD-TRIP TIMELINE
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-3">
+          3-Day Bus C Itinerary
+        </h2>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base">
+          Filter by day to trace our journey across Lapu-Lapu City, Mandaue, and Cebu City — complete with our side trips and dining stops.
+        </p>
+      </div>
+
+      <!-- Interactive Day Tabs -->
+      <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12">
+        <button data-day="all" class="day-tab active px-5 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-semibold bg-slate-900 text-amber-400 shadow-md transition">
+          All Days (3D2N)
+        </button>
+        <button data-day="1" class="day-tab px-5 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-sky-400 transition">
+          Day 1 · Nov 25
+        </button>
+        <button data-day="2" class="day-tab px-5 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-sky-400 transition">
+          Day 2 · Nov 26
+        </button>
+        <button data-day="3" class="day-tab px-5 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-sky-400 transition">
+          Day 3 · Nov 27
+        </button>
+      </div>
+
+      <!-- Timeline Container -->
+      <div class="relative">
+        <div class="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-1.5 bg-slate-800 rounded-full">
+          <div class="road-line w-0.5 h-full mx-auto"></div>
+        </div>
+
+        <!-- Mobile Left Road Line -->
+        <div class="md:hidden absolute left-5 top-0 bottom-0 w-1 bg-slate-800 rounded-full">
+          <div class="road-line w-0.5 h-full mx-auto"></div>
+        </div>
+
+        <div id="timeline-items" class="space-y-6 sm:space-y-8">
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="companies" class="py-20 bg-slate-900 text-white tech-grid relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono text-xs font-semibold">
+            <i class="fa-solid fa-microchip"></i> INDUSTRY IMMERSION MODULES
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">
+            Company Visits Showcase
+          </h2>
+        </div>
+        <div class="font-mono text-xs text-amber-400 bg-slate-800 border border-slate-700 px-4 py-2 rounded-xl">
+          6 Institutions Visited · Bus C
+        </div>
+      </div>
+
+      <div id="company-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      </div>
+    </div>
+  </section>
+
+  <!-- Outcomes-->
+  <section id="outcomes" class="py-20 bg-white tech-grid-light">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 text-emerald-400 font-mono text-xs font-semibold">
+          <i class="fa-solid fa-terminal"></i> ~/bsit/learning-outcomes
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-3">
+          Overall Learning Outcomes
+        </h2>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base">
+          Key technical insights, industry workflows, and cultural takeaways gained throughout the 3D2N Cebu Educational Tour.
+        </p>
+      </div>
+
+      <div class="bg-slate-950 rounded-3xl shadow-2xl border border-slate-800 overflow-hidden">
+
+        <div class="bg-slate-900 px-5 py-3 flex items-center justify-between border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+          </div>
+          <span class="font-mono text-xs text-slate-400">jonie@hcdc-cet:~/cebu-tour-2026$ cat outcomes.json</span>
+          <span class="font-mono text-[10px] text-emerald-400 hidden sm:inline">STATUS: 200 OK</span>
+        </div>
+
+        <!-- 4 Learning Outcome Modules -->
+        <div class="p-6 sm:p-8 grid md:grid-cols-2 gap-6">
+
+          <div class="bg-slate-900/90 border border-slate-800 hover:border-sky-500/60 rounded-2xl p-6 transition group">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-xs text-sky-400">MODULE_01</span>
+              <i class="fa-solid fa-laptop-code text-sky-400 text-xl group-hover:scale-110 transition"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Industry Exposure &amp; IT Workflows</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Through the company visits, I gained a better understanding of how the IT industry works in a professional environment. I learned that the knowledge I gain inside the classroom at HCDC is only the foundation of my future career. In actual companies, IT professionals work together, manage projects, communicate with clients, and follow organized workflows to complete their tasks. I realized that software development is not only about writing codes but also about planning, testing, solving problems, and meeting client requirements. These experiences helped me understand the importance of time management, responsibility, and continuous learning in becoming a successful IT professional.
+            </p>
+          </div>
+
+          <div class="bg-slate-900/90 border border-slate-800 hover:border-emerald-500/60 rounded-2xl p-6 transition group">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-xs text-emerald-400">MODULE_02</span>
+              <i class="fa-solid fa-network-wired text-emerald-400 text-xl group-hover:scale-110 transition"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Networking &amp; Software Architecture</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              During my visits to Rivan IT Cebu, Mata Technologies, Cubeworks, and Sansan Global Development Center, I gained a wider understanding of the technologies and systems used in the IT industry. I learned that networking, software architecture, enterprise systems, and modern technologies play important roles in business operations. I realized that creating a software application requires proper planning, system organization, and an understanding of how different components work together. These visits helped me appreciate the practical applications of the technical concepts I study at HCDC. They also motivated me to improve my knowledge of networking, programming, and software development so I can apply these skills in real-world projects.
+            </p>
+          </div>
+
+          <div class="bg-slate-900/90 border border-slate-800 hover:border-amber-500/60 rounded-2xl p-6 transition group">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-xs text-amber-400">MODULE_03</span>
+              <i class="fa-solid fa-landmark text-amber-400 text-xl group-hover:scale-110 transition"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Cultural &amp; Historical Appreciation</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Aside from learning about technology, I also gained a deeper appreciation of Cebu's history, culture, and heritage. Visiting Mactan Shrine helped me understand the historical importance of the place and the events that shaped Philippine history. Visiting the Sto. Niño Church Parish in Cebu City allowed me to appreciate its historical and cultural significance. At PAGASA Visayas Planetarium, I learned more about astronomy, weather, and the importance of science in understanding our world. I also enjoyed experiencing Cebu's local food, traditions, and beautiful places. These experiences reminded me that learning does not happen only inside a classroom because traveling and exploring different places can also teach me valuable lessons.
+            </p>
+          </div>
+
+          <div class="bg-slate-900/90 border border-slate-800 hover:border-purple-400/60 rounded-2xl p-6 transition group">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-xs text-purple-300">MODULE_04</span>
+              <i class="fa-solid fa-users-gear text-purple-300 text-xl group-hover:scale-110 transition"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Career Readiness &amp; Teamwork</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Traveling with my Bus C IT schoolmates and faculty members helped me develop important skills beyond academics. Throughout the trip, I learned the importance of teamwork, cooperation, patience, and respect for others. I also became more adaptable because traveling required me to manage my time, follow instructions, and adjust to different situations. Spending time with my IT schoolmates allowed me to build stronger relationships and create memorable experiences with them. Most importantly, the company visits motivated me to prepare for my upcoming BSIT capstone project and future career. I realized that becoming an IT professional requires more than technical skills. I must also develop confidence, communication skills, discipline, and the ability to work with different people. This experience encouraged me to become more prepared, responsible, and determined to achieve my future goals.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSONAL REFLECTION -->
+  <section id="reflection" class="py-20 bg-slate-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5">
+          <div class="bg-white p-3 rounded-3xl shadow-xl border border-slate-200 -rotate-1 hover:rotate-0 transition duration-300">
+            <div class="relative aspect-[4/3] rounded-2xl overflow-hidden border-2 border-dashed border-amber-400 bg-slate-100">
+              <img
+                src="images/reflection_group_pic.jpg"
+                alt="Bus C Group Reflection Photo"
+                class="w-full h-full object-cover"
+                onerror="this.src='https://placehold.co/640x480/0369a1/ffffff?text=Insert+Group+Photo%0Areflection_group_pic.jpg';"
+              />
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 photo-placeholder-badge text-white rounded-xl px-3 py-1.5 flex items-center justify-between font-mono text-[11px]">
+                <span><i class="fa-solid fa-camera text-amber-400 mr-1.5"></i>reflection_group_pic.jpg</span>
+                <span class="text-emerald-300">REPLACE</span>
+              </div>
+            </div>
+            <div class="pt-3 pb-1 px-2 flex items-center justify-between text-xs font-mono text-slate-500">
+              <span>BUS C · 45 IT STUDENTS</span>
+              <span>CEBU CITY, PH</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-mono text-xs font-semibold">
+            <i class="fa-solid fa-book-open"></i> CAPTAIN'S LOG &amp; PERSONAL REFLECTION
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900">
+            More Than a Tour — A Milestone in My BSIT Journey
+          </h2>
+          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200 space-y-4 text-slate-600 leading-relaxed text-sm sm:text-base">
+            <p>
+              Stepping onto the Philippine Airlines flight from Davao to Cebu with my fellow 3rd-year BSIT schoolmates was the beginning of an unforgettable experience. I felt excited and grateful to explore new places, especially when we arrived in Mactan and visited Mactan Shrine, where I learned more about Philippine history. This tour became even more meaningful because my family supported me and shouldered my financial needs to make this experience possible. I am truly thankful for their sacrifices and for giving me this opportunity. It was not just a school tour but a memorable milestone in my college journey.
+            </p>
+            <p>
+              Visiting Mariosoft Solutions, Cubeworks Technology Consulting and Solutions, Rivan IT Cebu, Mata Technologies, Sansan Global Development Center, and PAGASA Visayas Planetarium gave me a better understanding of the IT industry. Among these visits, Rivan IT Cebu was my most memorable because the speaker shared an inspiring message that what I am today does not define what I can become in the future. I learned that I should continue exploring opportunities, improving my skills, and believing in my potential. I was also impressed by Sansan's Japanese-inspired working environment and employee incentives. These experiences motivated me to prepare for my future career as an IT professional.
+            </p>
+            <p>
+              Balancing learning with fun made this tour even more special, from enjoying Anjo World Theme Park and Snow World to visiting the Sto. Niño Church Parish. Sharing meals and laughter with my schoolmates and friends at Somac, Buffet 101, and Vikings also created unforgettable memories. I realized that the best part of this journey was not only the places we visited but also the people I shared these experiences with. I am grateful to be part of Holy Cross of Davao College's College of Engineering and Technology (CET) family. This trip taught me that college is not only about academics but also about friendship, personal growth, and meaningful experiences. I will always treasure this journey as one of the highlights of my BSIT life.
+            </p>
+            <div class="pt-4 border-t border-dashed border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="font-display font-bold text-slate-900 text-lg">— Jonie Jane Ibarreta</p>
+                <p class="font-mono text-xs text-slate-500">3rd Year BSIT · CET · Holy Cross of Davao College</p>
+              </div>
+              <span class="font-mono text-xs text-sky-700 bg-sky-50 px-3 py-1 rounded-lg border border-sky-200">
+                Nov 25–27, 2026
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFICIAL CERTIFICATE SECTION -->
+  <section id="certificate" class="py-20 bg-gradient-to-b from-slate-900 to-slate-950 text-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 no-print">
+        <div>
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 font-mono text-xs font-semibold">
+            <i class="fa-solid fa-award"></i> OFFICIAL CERTIFICATE
+          </span>
+          <h2 class="font-display text-3xl font-bold mt-2">Certificate of Participation</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-3 self-start sm:self-auto">
+          <a
+            href="images/certificate.jpg"
+            download="Jonie_Jane_Ibarreta_Cebu_Tour_Certificate.jpg"
+            class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-semibold text-sm shadow-lg transition flex items-center gap-2"
+          >
+            <i class="fa-solid fa-download text-sky-400"></i> Download JPG
+          </a>
+          <button
+            type="button"
+            onclick="window.print()"
+            class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm shadow-lg transition flex items-center gap-2"
+          >
+            <i class="fa-solid fa-print"></i> Print Certificate
+          </button>
+        </div>
+      </div>
+
+      <div id="certificate-printable" class="bg-white rounded-2xl p-3 sm:p-5 shadow-2xl border-4 border-slate-800 overflow-hidden">
+        <div class="relative w-full rounded-xl overflow-hidden bg-slate-100">
+          <img
+            src="images/certificate.jpg"
+            alt="Official Certificate of Participation — Jonie Jane Ibarreta"
+            class="w-full h-auto block object-contain"
+            onerror="this.src='https://placehold.co/1200x850/0f172a/f59e0b?text=Insert+Certificate%0Aimages%2Fcertificate.png';"
+          />
+        </div>
+
+        <div class="mt-3 px-2 flex flex-wrap justify-between items-center text-[11px] font-mono text-slate-500 gap-2 no-print">
+          <span><i class="fa-solid fa-file-image text-amber-500 mr-1.5"></i>images/certificate.jpg</span>
+          <span>HCDC · CET · BSIT (Bus C) · Nov 25–27, 2026</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 border-t border-slate-800 py-8 text-center text-xs font-mono no-print">
+    <div class="max-w-6xl mx-auto px-4 space-y-2">
+      <p class="text-slate-200 font-semibold">
+        DVO <i class="fa-solid fa-plane text-amber-400 mx-1"></i> CEB · 3D2N Cebu Educational Tour Portfolio
+      </p>
+      <p>Jonie Jane Ibarreta · 3rd Year BSIT · College of Engineering and Technology · Holy Cross of Davao College</p>
+      <p class="text-slate-500">Bus C · World of Adventures Travel &amp; Tours · TG: Gerald M. Colipano</p>
+    </div>
+  </footer>
+
+  <!-- COMPANY DETAIL MODAL -->
+  <div id="company-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm no-print">
+    <div class="bg-white text-slate-900 rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-slate-200 animate-fade-up">
+      
+      <div class="relative h-56 sm:h-64 bg-slate-900 shrink-0 overflow-hidden">
+        <img id="modal-img" src="" alt="Company Visit" class="w-full h-full object-cover transition duration-300" />
+
+        <button
+          type="button"
+          id="modal-prev"
+          aria-label="Previous company photo"
+          class="carousel-arrow left-3"
+        >
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button
+          type="button"
+          id="modal-next"
+          aria-label="Next company photo"
+          class="carousel-arrow right-3"
+        >
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <span id="modal-counter" class="carousel-counter top-3 left-3">1 / 3</span>
+
+        <button
+          type="button"
+          id="modal-close"
+          aria-label="Close modal"
+          class="absolute top-3 right-3 w-10 h-10 rounded-full bg-slate-900/80 hover:bg-rose-600 text-white flex items-center justify-center transition z-20"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div id="modal-filename" class="absolute bottom-3 left-3 photo-placeholder-badge text-amber-300 font-mono text-xs px-3 py-1 rounded-lg"></div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-4 overflow-y-auto modal-scroll">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="modal-day" class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 font-mono text-xs font-semibold"></span>
+          <span id="modal-time" class="font-mono text-xs text-slate-500"></span>
+        </div>
+        <div>
+          <h3 id="modal-title" class="font-display text-2xl font-bold text-slate-900"></h3>
+          <p id="modal-location" class="text-sm text-sky-700 font-medium mt-1 flex items-center gap-1.5"></p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <p class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1">Visit Description / Takeaways</p>
+          <p id="modal-desc" class="text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
